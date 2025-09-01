@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💝</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #d63384;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #495057;
+            margin: 30px 0;
+        }
+        
+        .heart {
+            font-size: 3em;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .button-container {
+            margin-top: 40px;
+        }
+        
+        .btn {
+            font-size: 1.2em;
+            padding: 15px 40px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .btn-yes {
+            background: #ff69b4;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+        
+        .btn-no {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #dee2e6;
+        }
+        
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .response {
+            margin-top: 30px;
+            font-size: 1.5em;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hey Cuite 💕</h1>
+        
+        <div class="heart">💖</div>
+        
+        <div class="message">
+            I've been wanting to tell you something...<br>
+            Every time I see you, my day gets a little brighter.<br>
+            Your smile, your laugh, the way you [mention something specific you love about her].<br><br>
+            
+            <strong>I really like you.</strong><br>
+            More than just a friend.<br><br>
+            
+            Would you like to go on a date with me?
+        </div>
+        
+        <div class="button-container">
+            <button class="btn btn-yes" onclick="showResponse('yes')">Yes! 💖</button>
+            <button class="btn btn-no" onclick="showResponse('no')">Maybe Later</button>
+        </div>
+        
+        <div id="response" class="response hidden"></div>
+    </div>
+
+    <script>
+        function showResponse(answer) {
+            const responseDiv = document.getElementById('response');
+            const buttons = document.querySelector('.button-container');
+            
+            if (answer === 'yes') {
+                responseDiv.innerHTML = '🎉 Yay! You just made me the happiest person! When are you free?';
+                responseDiv.style.color = '#28a745';
+            } else {
+                responseDiv.innerHTML = "That's okay! I'm glad we're friends, and I'll always value that 💙";
+                responseDiv.style.color = '#6c757d';
+            }
+            
+            buttons.style.display = 'none';
+            responseDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
